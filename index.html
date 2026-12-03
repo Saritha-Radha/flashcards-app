@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flashcards</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="storage.js" defer></script>
+    <script src="modal.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <h1>Flashcards</h1>
+      </div>
+    </header>
+
+    <div id="storage-notice" class="storage-notice" role="alert" aria-live="assertive" aria-atomic="true" hidden></div>
+
+    <div class="app-layout">
+      <aside aria-label="Decks">
+        <h2>Decks</h2>
+        <button id="add-deck-button" type="button" data-modal-open="deck-modal">Add deck</button>
+        <nav id="deck-nav" aria-label="Flashcard decks">
+          <ul id="deck-list" class="deck-list"></ul>
+        </nav>
+        <div id="deck-empty-state" class="empty-state" role="status" aria-live="polite" aria-atomic="true" aria-labelledby="deck-empty-title" hidden>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 48 48">
+            <path d="M8 12.5 24 6l16 6.5v23L24 42 8 35.5v-23Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="m8 12.5 16 7 16-7M24 19.5V42" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <h3 id="deck-empty-title">No decks yet</h3>
+          <p>Create a deck to organize your flashcards.</p>
+        </div>
+      </aside>
+
+      <main>
+        <div id="cards-view">
+          <h2 id="selected-deck-heading">Cards</h2>
+          <p id="deck-status" role="status" aria-live="polite" aria-atomic="true">No cards yet.</p>
+          <div id="card-search" class="card-search" hidden>
+            <label for="card-search-input">Search this deck</label>
+            <div class="search-control">
+              <input id="card-search-input" type="search" aria-describedby="card-search-help" autocomplete="off">
+              <button id="clear-search-button" type="button" hidden>Clear search</button>
+            </div>
+            <p id="card-search-help">Searches card questions and answers.</p>
+          </div>
+          <div class="card-toolbar">
+            <button id="add-card-button" type="button" data-modal-open="card-modal">Add card</button>
+            <button id="study-deck-button" type="button" disabled>Study deck</button>
+          </div>
+          <div id="card-empty-state" class="empty-state" aria-labelledby="card-empty-title" hidden>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 48 48">
+              <rect x="7" y="9" width="34" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M15 19h18M15 26h12M15 33h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h3 id="card-empty-title">No flashcards yet</h3>
+            <p id="card-empty-instructions">Add a card to create the first question and answer for this deck.</p>
+          </div>
+          <section id="card-list" class="cards-list" aria-label="Flashcards" hidden></section>
+        </div>
+
+        <section id="study-mode" class="study-mode" aria-labelledby="study-mode-title" hidden>
+          <div class="study-header">
+            <h2 id="study-mode-title">Study mode</h2>
+            <button id="exit-study-button" type="button">Exit study mode</button>
+          </div>
+          <p id="study-progress" class="study-progress" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p id="study-scope" class="study-scope"></p>
+          <div class="card-scene study-card-scene">
+            <article id="study-card" class="card study-card" tabindex="-1">
+              <div id="study-front" class="card-face card-front" aria-hidden="false">
+                <h3>Question</h3>
+                <p id="study-question"></p>
+              </div>
+              <div id="study-back" class="card-face card-back" aria-hidden="true">
+                <h3>Answer</h3>
+                <p id="study-answer"></p>
+              </div>
+            </article>
+          </div>
+          <div class="study-controls">
+            <button id="study-previous-button" type="button" disabled>Previous</button>
+            <button id="study-flip-button" type="button" aria-pressed="false">Show answer</button>
+            <button id="study-shuffle-button" type="button">Shuffle</button>
+            <button id="study-next-button" type="button" disabled>Next</button>
+          </div>
+          <p class="study-shortcuts">Use Left and Right arrows to navigate, Space or Enter to flip, and Escape to exit.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p>&copy; Flashcards</p>
+    </footer>
+
+    <dialog id="deck-modal" data-modal aria-modal="true" aria-labelledby="deck-modal-title" tabindex="-1">
+      <h2 id="deck-modal-title">Create deck</h2>
+      <form id="deck-form">
+        <div class="form-field">
+          <label for="deck-name">Deck name</label>
+          <input id="deck-name" name="deck-name" type="text" maxlength="60" required>
+        </div>
+        <p id="deck-form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="button" data-modal-close>Cancel</button>
+          <button id="save-deck-button" type="submit">Create deck</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="card-modal" data-modal aria-modal="true" aria-labelledby="card-modal-title" tabindex="-1">
+      <h2 id="card-modal-title">Create card</h2>
+      <form id="card-form">
+        <div class="form-field">
+          <label for="card-question">Question</label>
+          <textarea id="card-question" name="question" rows="3" required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="card-answer">Answer</label>
+          <textarea id="card-answer" name="answer" rows="3" required></textarea>
+        </div>
+        <p id="card-form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="button" data-modal-close>Cancel</button>
+          <button id="save-card-button" type="submit">Create card</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="cards.js" defer></script>
+    <script src="decks.js" defer></script>
+  </body>
+</html>
