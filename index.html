@@ -9,6 +9,8 @@
     <script src="modal.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to flashcards</a>
+
     <header>
       <div class="header-content">
         <h1>Flashcards</h1>
@@ -34,7 +36,7 @@
         </div>
       </aside>
 
-      <main>
+      <main id="main-content" tabindex="-1">
         <div id="cards-view">
           <h2 id="selected-deck-heading">Cards</h2>
           <p id="deck-status" role="status" aria-live="polite" aria-atomic="true">No cards yet.</p>

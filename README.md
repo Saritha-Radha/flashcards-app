@@ -2,9 +2,19 @@
 
 A lightweight flashcard app built with plain HTML, CSS, and JavaScript. No build step or external dependencies are required.
 
-## Run the app
+## Run locally
 
-Open `index.html` in a modern web browser.
+The GitHub file view displays source code; it does not run the app. To run it locally, open a terminal in the project folder and start a small web server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000> in your browser. Stop the server with **Ctrl+C** in the terminal.
+
+## Run on GitHub Pages
+
+To host the app from GitHub, open the repository's **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. Once deployment finishes, open the Pages URL shown in Settings.
 
 ## Features
 
