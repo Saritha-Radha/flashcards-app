@@ -32,3 +32,36 @@ To host the app from GitHub, open the repository's **Settings → Pages**, choos
 ## Data storage
 
 App data is stored in browser LocalStorage under `flashcards-app-state-v1`. Storage is local to the browser and origin used to open the app; clearing that browser storage removes saved decks and cards.
+
+## AI development reflection
+
+### Where AI saved time
+
+AI helped scaffold the page structure and generate repetitive deck/card UI wiring. That left more time to test how the features worked together in the browser.
+
+### An AI bug I found and fixed
+
+An AI-generated change initially placed `createDeckId()` inside `renderSelectedDeck()`. The deck-creation handler could not access it, so creating a deck failed. Browser testing exposed the error; I moved the helper to the correct scope and verified deck creation again.
+
+### A refactor for clarity
+
+I kept card filtering in one helper so the card list and study mode use the same search behavior:
+
+```js
+function getVisibleCards(deckId) {
+  const query = cardSearchInput.value.trim().toLocaleLowerCase();
+  return cards.filter(
+    (card) =>
+      card.deckId === deckId &&
+      `${card.question}\n${card.answer}`.toLocaleLowerCase().includes(query)
+  );
+}
+```
+
+### Accessibility improvement
+
+I added a keyboard-accessible “Skip to flashcards” link that moves focus past the header and deck navigation to the main content.
+
+### Prompt changes that improved output
+
+Specific acceptance criteria improved the results: naming the required operations, keyboard shortcuts, focus behavior, persistence fields, and search scope produced more complete implementations than broad feature requests. Testing in the browser then helped identify integration issues.
